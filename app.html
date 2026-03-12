@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hourglass Tetris App</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg" />
+    <link rel="stylesheet" href="./styles/main.css" />
+</head>
+
+<body data-window-mode="app">
+    <div class="page-shell app-shell">
+        <main class="game-layout">
+            <aside class="panel stack">
+                <section class="card">
+                    <h2>Score</h2>
+                    <dl class="stats">
+                        <div>
+                            <dt>Points</dt>
+                            <dd id="score">0</dd>
+                        </div>
+                        <div>
+                            <dt>Lines</dt>
+                            <dd id="lines">0</dd>
+                        </div>
+                        <div>
+                            <dt>Level</dt>
+                            <dd id="level">1</dd>
+                        </div>
+                        <div>
+                            <dt>Best</dt>
+                            <dd id="best">0</dd>
+                        </div>
+                        <div>
+                            <dt>Time</dt>
+                            <dd id="time">00:00</dd>
+                        </div>
+                        <div>
+                            <dt>Combo</dt>
+                            <dd id="combo">x0</dd>
+                        </div>
+                        <div>
+                            <dt>B2B</dt>
+                            <dd id="b2b">x0</dd>
+                        </div>
+                    </dl>
+                </section>
+
+                <section class="card preview-card">
+                    <div class="card-heading">
+                        <h2>Hold</h2>
+                        <span class="hint">C</span>
+                    </div>
+                    <canvas id="hold-canvas" class="mini-canvas" width="160" height="160"></canvas>
+                </section>
+            </aside>
+
+            <section class="board-wrap">
+                <div class="board-frame">
+                    <canvas id="board" width="320" height="640" aria-label="Tetris board"></canvas>
+                    <div class="overlay" id="overlay">
+                        <div class="overlay-card">
+                            <p id="overlay-kicker">Ready</p>
+                            <h2 id="overlay-title">Press Any Arrow Key</h2>
+                            <p id="overlay-text">Arrow keys move. Up rotates, Z rotates back, space hard drops.</p>
+                            <button id="restart-button" type="button">Restart</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <aside class="panel stack">
+                <section class="card preview-card">
+                    <div class="card-heading">
+                        <h2>Next</h2>
+                        <span class="hint">Queue</span>
+                    </div>
+                    <div class="next-stack">
+                        <canvas class="mini-canvas next-canvas" width="160" height="120"></canvas>
+                        <canvas class="mini-canvas next-canvas" width="160" height="120"></canvas>
+                        <canvas class="mini-canvas next-canvas" width="160" height="120"></canvas>
+                        <canvas class="mini-canvas next-canvas" width="160" height="120"></canvas>
+                    </div>
+                </section>
+            </aside>
+        </main>
+    </div>
+
+    <dialog id="name-dialog" class="name-dialog" aria-label="Save high score">
+        <form id="name-form" class="name-dialog-card" method="dialog">
+            <p class="eyebrow">New Hall Of Fame Entry</p>
+            <h2>Stack collapsed, legend born</h2>
+            <p id="name-dialog-score" class="name-dialog-score">Score: 0</p>
+            <label for="player-name-input">Player name</label>
+            <input id="player-name-input" name="player-name" type="text" maxlength="14" autocomplete="nickname"
+                placeholder="Player" required />
+            <div class="name-dialog-actions">
+                <button id="skip-name-button" type="button" class="utility-button secondary">
+                    Skip
+                </button>
+                <button type="submit" class="utility-button">Save Score</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="./scripts/app/main.js"></script>
+</body>
+
+</html>

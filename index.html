@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hourglass Tetris</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg" />
+    <link rel="stylesheet" href="./styles/main.css" />
+</head>
+
+<body>
+    <div class="page-shell landing-shell">
+        <header class="hero landing-hero">
+            <div class="hero-copy">
+                <p class="eyebrow">Official Site</p>
+                <h1>Hourglass Tetris</h1>
+                <p class="subtitle">
+                    This page is the official game portal. Gameplay is available only in
+                    the dedicated app window.
+                </p>
+            </div>
+            <div class="hero-actions">
+                <button id="app-dialog-button" class="utility-button" type="button">
+                    Launch Tetris App
+                </button>
+            </div>
+        </header>
+
+        <main class="landing-grid">
+            <section class="card landing-module landing-module-wide">
+                <h2>About</h2>
+                <p class="landing-text">
+                    Hourglass Tetris is tuned for fast sessions with combo chains,
+                    back-to-back bonuses, and a persistent Hall of Fame.
+                </p>
+            </section>
+
+            <section class="card landing-module">
+                <h2>Controls</h2>
+                <ul class="instructions landing-list">
+                    <li>Left and right arrows move your piece.</li>
+                    <li>Up or X rotates clockwise, Z rotates back.</li>
+                    <li>Down soft drops, space hard drops instantly.</li>
+                    <li>C holds the piece. P pauses. R restarts.</li>
+                </ul>
+            </section>
+
+            <section class="card landing-module">
+                <h2>How To Play</h2>
+                <ul class="instructions">
+                    <li>Launch the app to play.</li>
+                    <li>Clear lines to level up and increase gravity.</li>
+                    <li>Build combos and back-to-back Tetrises for bonus points.</li>
+                    <li>Save your name if you make the leaderboard.</li>
+                </ul>
+            </section>
+
+            <section class="card landing-module landing-module-wide">
+                <h2>Hall Of Fame</h2>
+                <ol id="landing-leaderboard" class="leaderboard"></ol>
+            </section>
+        </main>
+    </div>
+
+    <dialog id="app-dialog" class="app-dialog" aria-label="Tetris app window">
+        <div class="app-dialog-shell">
+            <div class="app-dialog-header">
+                <p>Hourglass Tetris App</p>
+                <button id="close-app-dialog" class="utility-button secondary" type="button">
+                    Close
+                </button>
+            </div>
+            <iframe id="app-dialog-iframe" title="Hourglass Tetris App" loading="lazy" src="about:blank"></iframe>
+        </div>
+    </dialog>
+
+    <script src="./scripts/landing/main.js"></script>
+</body>
+
+</html>
